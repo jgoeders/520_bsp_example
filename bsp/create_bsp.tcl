@@ -1,10 +1,6 @@
-# APU (A53) BSP
-set script_dir [file normalize [file dirname [info script]]]
-set board_dir  [file normalize [file join $script_dir ..]]
-
 set BSP_PROJ    "standalone_bsp"
 
-platform create -name $BSP_PROJ -hw $::env(XSA_PATH) -out $script_dir
+platform create -name $BSP_PROJ -hw $::env(XSA_PATH) -out .
 platform write
 platform active $BSP_PROJ
 
@@ -18,12 +14,8 @@ domain create \
 
 domain active standalone_domain
 
-# puts [bsp getlibs]
-# puts [bsp listparams -proc]
+bsp config stdout axi_uartlite_0
+bsp config stdin  axi_uartlite_0
 
-# bsp config stdout "psu_coresight_0"
-# bsp config stdin  "psu_coresight_0"
-
-puts "==== APU: platform generate ===="
 platform generate
 platform write

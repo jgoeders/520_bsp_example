@@ -2,3 +2,4 @@
 .Xil
 /bsp/standalone_bsp
 /build
+*.mmi
