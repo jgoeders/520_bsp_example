@@ -7,6 +7,8 @@ set(VITIS_PATH /tools/Xilinx/Vitis/2024.2)
 set(CMAKE_C_COMPILER "${VITIS_PATH}/gnu/microblaze/lin/bin/mb-gcc")
 set(CMAKE_CXX_COMPILER "${VITIS_PATH}/gnu/microblaze/lin/bin/mb-g++")
 
+set(XSA_PATH ${CMAKE_CURRENT_SOURCE_DIR}/demo_1_wrapper.xsa)
+
 set(ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 set(BSP_DIR_PATH ${ROOT_PATH}/bsp)
 
@@ -66,9 +68,10 @@ link_libraries(c)
 # === Generate BSP ===
 add_custom_command(
   OUTPUT ${BSP_DIR_PATH}/standalone_bsp/microblaze_0/standalone_domain/bsp/microblaze_0/lib/libxil.a
-  COMMAND make bsp
+  COMMAND XSA_PATH=${XSA_PATH} VITIS_PATH=${VITIS_PATH} make bsp
+  DEPENDS ${XSA_PATH}
   WORKING_DIRECTORY ${BSP_DIR_PATH}
-  COMMENT "Generating BSP if needed"
+  COMMENT "Generating BSP"
 )
 
 add_custom_target(bsp DEPENDS ${BSP_DIR_PATH}/standalone_bsp/microblaze_0/standalone_domain/bsp/microblaze_0/lib/libxil.a)
